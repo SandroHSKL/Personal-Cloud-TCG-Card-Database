@@ -27,6 +27,7 @@ public class PersonalCardController2 {
         return "card-list";
     }
 
+
     // Show form to create a new card
     @GetMapping("/new")
     public String newForm(Model model) {
