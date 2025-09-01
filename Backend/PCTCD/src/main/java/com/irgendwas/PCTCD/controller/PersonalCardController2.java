@@ -20,6 +20,7 @@ public class PersonalCardController2 {
         this.locationService = locationService;
     }
 
+
     // Show all cards
     @GetMapping
     public String list(Model model) {
