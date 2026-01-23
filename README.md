@@ -9,4 +9,4 @@ Bilder währen auch von Edo Pro und sind in einem Ordner mit Kartenid als Namen 
 
 Das letzte akut geplant Feature ist den Aufbewahrungsort als eigene Tabelle zu behnadeln und nur die id in in der aktuellen Tabelle zu speichern. Tabelle existiert und manche Code Teile existieren aktuell wird allerdings nur ein String verwendet.
 
-Das aufrufen der docker-compose sollte 2 container starten mit einer Testkarte in der Datenbank.
+Das aufrufen der docker-compose sollte 2 container starten mit einer Testkarte in der Datenbank. Kleiner Nachtrag ein Maven install muss wahrscheinlich auch gemacht werden.
