@@ -28,10 +28,4 @@ public class WebViewController {
         model.addAttribute("cards", cards);
         return "card-list";
     }
-
-    @GetMapping("/cards2")
-    public String showCards(Model model) {
-        model.addAttribute("cards",service.findAll());
-        return "card-list2";
-    }
 }

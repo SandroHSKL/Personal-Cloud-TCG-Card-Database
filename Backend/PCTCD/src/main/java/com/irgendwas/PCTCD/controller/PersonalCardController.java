@@ -1,49 +1,67 @@
 package com.irgendwas.PCTCD.controller;
 
-import com.irgendwas.PCTCD.dto.PersonalCardDTO;
+import com.irgendwas.PCTCD.entity.PersonalCard;
 import com.irgendwas.PCTCD.service.PersonalCardService;
-import org.springframework.http.ResponseEntity;
+import com.irgendwas.PCTCD.dto.PersonalCardDTO;
+import com.irgendwas.PCTCD.service.StorageLocationService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
-@RestController
-@RequestMapping("/api/personal-cards")
-@CrossOrigin
+@Controller
+@RequestMapping("/cards")
 public class PersonalCardController {
 
-    private final PersonalCardService service;
+    private final PersonalCardService cardService;
+    private final StorageLocationService locationService;
 
-    public PersonalCardController(PersonalCardService service) {
-        this.service = service;
+    public PersonalCardController(PersonalCardService cardService, StorageLocationService locationService) {
+        this.cardService = cardService;
+        this.locationService = locationService;
     }
 
+    // Show all cards
     @GetMapping
-    public List<PersonalCardDTO> getAll() {
-        return service.findAll();
+    public String list(Model model) {
+        model.addAttribute("cards", cardService.findAll());
+        return "card-list";
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<PersonalCardDTO> getById(@PathVariable Long id) {
-        return service.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    // Show form to create a new card
+    @GetMapping("/new")
+    public String newForm(Model model) {
+        model.addAttribute("card", new PersonalCard());
+        return "new";
     }
 
+    // Save new card
     @PostMapping
-    public ResponseEntity<PersonalCardDTO> create(@RequestBody PersonalCardDTO dto) {
-        return ResponseEntity.ok(service.create(dto));
+    public String create(@ModelAttribute("card") PersonalCard card) {
+        cardService.create(cardService.toDTO(card));
+        return "redirect:/cards";
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<PersonalCardDTO> update(@PathVariable Long id, @RequestBody PersonalCardDTO dto) {
-        dto.setId(id);
-        return ResponseEntity.ok(service.create(dto));
+    // Show edit form
+    @GetMapping("/edit/{id}")
+    public String editForm(@PathVariable Long id, Model model) {
+        PersonalCardDTO dto = cardService.findById(id).orElseThrow(() -> new RuntimeException("Card not found"));
+        PersonalCard card = cardService.toEntity(dto);
+        model.addAttribute("card", card);
+        return "edit";
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build();
+    // Update card
+    @PostMapping("/{id}")
+    public String update(@PathVariable Long id, @ModelAttribute("card") PersonalCard card) {
+        card.setId(id);
+        cardService.update(id,cardService.toDTO(card));
+        return "redirect:/cards";
+    }
+
+    // Delete card
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        cardService.delete(id);
+        return "redirect:/cards";
     }
 }
