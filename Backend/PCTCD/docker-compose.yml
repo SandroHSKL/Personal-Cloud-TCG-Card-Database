@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: yugioh-personalcard-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: yugioh-personalcard-db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pw
+    ports:
+      - "3306:3306"
+    volumes:
+      #- db-data:/var/lib/mysql
+      - ./personal_cards.sql:/docker-entrypoint-initdb.d/personal_cards.sql
+
+  pctcd:
+    build: .
+    container_name: pctcd-app
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+    restart: always
+    environment:
+      SPRING_SECURITY_USER_NAME: user
+      SPRING_SECURITY_USER_PASSWORD: pw
+
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/yugioh-personalcard-db
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: pw
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver

@@ -1,0 +1,13 @@
+spring.application.name=PCTCD
+
+spring.security.user.name=user
+spring.security.user.password=pw
+
+spring.datasource.url = jdbc:mysql://localhost:3306
+spring.datasource.username = user
+spring.datasource.password = pw
+spring.datasource.driverClassName = com.mysql.cj.jdbc.Driver
+
+
+
+
